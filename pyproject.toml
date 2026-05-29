@@ -1,0 +1,9 @@
+[project]
+name = 'dirtree-cli'
+version = '0.1.0'
+description = 'Pruned directory tree CLI with depth, size, and ignore limits.'
+requires-python = '>=3.10'
+authors = [{ name = 'T. Bauer' }]
+
+[project.scripts]
+dirtree = 'dirtree.cli:main'
