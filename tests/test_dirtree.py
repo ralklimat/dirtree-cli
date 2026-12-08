@@ -47,6 +47,18 @@ class ScanTests(TreeFixture):
         self.assertIn('src/app.py', paths)
         self.assertNotIn('src/data.txt', paths)
 
+    def test_zero_max_size_keeps_empty_files(self) -> None:
+        (self.root / 'empty.txt').write_text('', encoding='utf-8')
+        entries = scan(
+            self.root,
+            depth=2,
+            max_size=0,
+            ignore=('.git', 'node_modules'),
+        )
+        paths = [entry.path for entry in entries]
+        self.assertIn('empty.txt', paths)
+        self.assertNotIn('src/app.py', paths)
+
     def test_format_tree(self) -> None:
         entries = [Entry('src', True, 0), Entry('src/app.py', False, 9)]
         output = format_tree(self.root, entries)
